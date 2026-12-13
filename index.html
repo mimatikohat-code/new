@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b347b">
+<title>Fatima 🌷</title>
+<style>
+:root{--bg:#f5effb;--panel:#fffaff;--ink:#39264d;--muted:#806b91;--purple:#71469a;--deep:#4b2d69;--line:#eadcf3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#eadcf8,transparent 32%),linear-gradient(145deg,#f8f2fc,#eee4f7);min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:30px 16px 60px}.hero{text-align:center;padding:32px 18px 24px}.flower{font-size:32px}.hero h1{font-size:clamp(34px,8vw,52px);margin:8px 0;color:var(--deep);font-weight:750}.sub{letter-spacing:3px;color:var(--muted);font-size:12px}.date{margin-top:12px;color:var(--muted);font-size:14px}
+.panel{background:#ffffffd9;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 12px 35px #5a367414;backdrop-filter:blur(8px)}
+.now{margin-bottom:16px;padding:15px;border-radius:18px;background:#f4ecfa}.now small{color:var(--muted)}.now strong{display:block;margin:5px 0 12px;font-size:18px}
+audio{width:100%;height:42px;accent-color:var(--purple)}
+.list{display:grid;gap:10px}.track{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eee3f7;color:var(--deep);font-weight:700}
+.track-title{font-weight:650;line-height:1.6}.play{border:0;border-radius:999px;background:var(--purple);color:white;padding:10px 15px;font-weight:650;cursor:pointer}.play:hover{background:var(--deep)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.soft{border:1px solid var(--line);background:#fffaff;color:var(--deep);border-radius:999px;padding:10px 16px;cursor:pointer}
+.admin{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}.admin summary{cursor:pointer;color:var(--muted);text-align:center}.adminbox{display:grid;gap:10px;margin-top:14px}.adminbox input,.adminbox button{font:inherit;padding:11px;border-radius:12px;border:1px solid var(--line)}.adminbox button{background:var(--deep);color:white;cursor:pointer}.hint{font-size:12px;color:var(--muted);line-height:1.7}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+@media(max-width:480px){.track{grid-template-columns:36px 1fr}.track .play{grid-column:2;justify-self:start}.wrap{padding-inline:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="flower">🌷</div>
+<h1>Fatima 🌷</h1>
+<div class="sub">A SPECIAL COLLECTION</div>
+<div class="date">April 1, 2007</div>
+</header>
+<main class="panel">
+<section class="now">
+<small>يعمل الآن</small>
+<strong id="current">اختَر أغنية من القائمة 🌷</strong>
+<audio id="player" controls preload="none"></audio>
+</section>
+<div class="list" id="list"></div>
+<div class="actions"><button class="soft" id="share">مشاركة الصفحة</button></div>
+<details class="admin">
+<summary>فتح وضع الإدارة</summary>
+<div class="adminbox">
+<input id="pass" type="password" placeholder="رمز الإدارة" autocomplete="off">
+<button id="unlock">فتح الإدارة</button>
+<div id="adminArea" class="hidden">
+<strong>إضافة أغنية إلى هذا الجهاز</strong>
+<input id="newTitle" type="text" placeholder="اسم الأغنية">
+<input id="newAudio" type="file" accept="audio/*">
+<button id="add">إضافة الأغنية</button>
+<button id="lock" type="button">قفل وضع الإدارة</button>
+<p class="hint">الإضافات تُحفظ على هذا المتصفح فقط، ولا تظهر تلقائياً لبقية الزوار أو الأجهزة.</p>
+</div>
+<p class="hint">رمز الإدارة قفل بسيط داخل الصفحة وليس حماية قوية؛ يمكن كشفه من ملفات الموقع.</p>
+</div>
+</details>
+</main>
+<footer>صُنعت بمحبة 🌷</footer>
+</div>
+<script>
+const initialTracks = [{"title": "سأقول إني من هجرتك قاطعاً", "src": "audio/track-01.mp3"}, {"title": "ما عدت أملك غيرها", "src": "audio/track-02.mp3"}, {"title": "كلشي اسود باهت وبلا لون", "src": "audio/track-03.m4a"}, {"title": "الفراق ما بعني كلمة", "src": "audio/track-04.mp3"}, {"title": "أوراق الخريف ما تمسكت", "src": "audio/track-05.m4a"}, {"title": "تعا نتحده الفراق", "src": "audio/track-06.m4a"}, {"title": "جد نسيتي حبك الاول فيني", "src": "audio/track-07.m4a"}, {"title": "انهارت بروحي عاصمة", "src": "audio/track-08.m4a"}, {"title": "انقذيني مني ...", "src": "audio/track-09.m4a"}, {"title": "اني بعدك صعبه جداً اني اعيش", "src": "audio/track-10.m4a"}, {"title": "سبتني ليه ل اليالي", "src": "audio/track-11.m4a"}, {"title": "وانتا مش موجود", "src": "audio/track-12.m4a"}, {"title": "بيجن دخلك متل ماعم جن", "src": "audio/track-13.m4a"}, {"title": "نشفت عورقي لما ماعدتي معي", "src": "audio/track-14.m4a"}];
+const player=document.getElementById('player'), list=document.getElementById('list'), current=document.getElementById('current');
+let tracks=[...initialTracks];
+let db;
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('FatimaCollectionDB',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('songs',{keyPath:'id',autoIncrement:true});
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+}
+async function loadSaved(){
+ try{
+  db=await openDB();
+  const saved=await new Promise((resolve,reject)=>{
+   const req=db.transaction('songs','readonly').objectStore('songs').getAll();
+   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  saved.forEach(t=>tracks.push({title:t.title,src:URL.createObjectURL(t.audio)}));
+  draw();
+ }catch(e){console.warn('Local song storage unavailable',e);}
+}
+function draw(){
+ list.innerHTML='';
+ tracks.forEach((t,i)=>{
+  const row=document.createElement('div');row.className='track';
+  const n=document.createElement('div');n.className='num';n.textContent=i+1;
+  const name=document.createElement('div');name.className='track-title';name.textContent=t.title;
+  const b=document.createElement('button');b.className='play';b.textContent='▶ تشغيل';
+  b.addEventListener('click',()=>{player.src=t.src;current.textContent=t.title;player.play().catch(()=>{current.textContent=t.title+' — اضغط تشغيل من المشغّل';});});
+  row.append(n,name,b);list.append(row);
+ });
+}
+draw();
+loadSaved();
+document.getElementById('share').addEventListener('click',async()=>{
+ const data={title:'Fatima 🌷',text:'A SPECIAL COLLECTION 🌷',url:location.href};
+ if(navigator.share){try{await navigator.share(data)}catch(e){}}
+ else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('تم نسخ رابط الصفحة بعد نشرها.'))}
+ else alert('انسخ رابط الصفحة من شريط العنوان.');
+});
+const code='FATIMA-OWNER-4827';
+document.getElementById('unlock').onclick=()=>{
+ if(document.getElementById('pass').value===code)document.getElementById('adminArea').classList.remove('hidden');
+ else alert('رمز الإدارة غير صحيح');
+};
+document.getElementById('lock').onclick=()=>document.getElementById('adminArea').classList.add('hidden');
+document.getElementById('add').onclick=()=>{
+ const title=document.getElementById('newTitle').value.trim(), file=document.getElementById('newAudio').files[0];
+ if(!title||!file){alert('اكتب اسم الأغنية واختر ملفاً صوتياً.');return}
+ try{
+  if(!db) db=await openDB();
+  await new Promise((resolve,reject)=>{
+   const req=db.transaction('songs','readwrite').objectStore('songs').add({title,audio:file});
+   req.onsuccess=resolve;req.onerror=()=>reject(req.error);
+  });
+  tracks.push({title,src:URL.createObjectURL(file)});
+  draw();document.getElementById('newTitle').value='';document.getElementById('newAudio').value='';
+  alert('تمت إضافة الأغنية وحفظها على هذا المتصفح.');
+ }catch(e){alert('تعذر حفظ الأغنية على هذا المتصفح.');}
+};
+</script>
+</body></html>
